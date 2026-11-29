@@ -403,3 +403,11 @@ Astryx는 GitHub API와 README, LICENSE, `packages/core/package.json` 원문으�
 | 클로드로 와이파이 진단("댓글 '속도'") | 기각 | 가이드는 미끼다(5). 공유기 관리자 화면을 AI 세션에 열어 주는 일이라 레포 공용으로 권하지 않는다(7) |
 | 윈도우 최적화 프로그램("아무 댓글") | 기각 | 이름과 원본이 없다(5). 시스템 설정을 한 번에 바꾸는 실행 파일이다(7) |
 | "11-16 깃허브 트렌딩 TOP 5" | 구성 도구를 각각 판정 | univer는 위 행. [stitch-skills](https://github.com/google-labs-code/stitch-skills)(Apache-2.0)는 Stitch MCP 서버가 전제라 Google Stitch 불필요 판정(10-27)과 같다(6). [LoopForge](https://github.com/Tencent/LoopForge)는 라이선스가 NOASSERTION이고(4) 셀프 호스팅 다중 에이전트 워크플로다(2, 3). [SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator)(Apache-2.0)는 실제 에이전트로 스킬을 돌려 보는 평가라 토큰이 크고(3), 우리 스킬은 SHA 고정한 몇 개뿐이다(6). [ag-ui](https://github.com/ag-ui-protocol/ag-ui)(MIT)는 아이디어만(LLM 앱): 에이전트 화면을 붙일 일이 생기면 이벤트 형식을 참고한다 |
+
+### 2026-11-29 (2차)
+
+스크랩 1건입니다. GitHub API로 README, 라이선스, 릴리스만 확인했습니다. 아무것도 설치하거나 실행해 보지 않았습니다.
+
+| 스크랩 | 판정 | 이유(기준 번호) |
+|---|---|---|
+| [rtk](https://github.com/rtk-ai/rtk) (Apache-2.0, v1.2.1, 11-19) | 개인 선택(훅만) / 레포 공용 기각 | Claude Code가 돌린 셸 명령 출력을 클로드가 읽기 전에 줄이는 Rust 단일 실행 파일이다. `rtk init -g`는 모든 셸 명령을 고쳐 쓰는 전역 훅을 단다. 필터가 실패하면 원래 출력을 주고 종료 코드는 그대로 넘긴다. 텔레메트리는 기본으로 꺼져 있다. 다만 init이 API 트래픽을 가로채는 `rtk-proxy` 데몬 설치도 권하고(2, 7), 유료 플랜이 따로 있다(1). 줄인 출력에서 빠진 줄 때문에 원인을 놓칠 수 있다. 레포 훅은 되돌리기 힘든 규칙만 둔다는 판정(10-20)과도 맞지 않는다(6). 써 보려면 개인 전역에서 훅만 켜고 프록시는 거절한다. 원래 출력이 필요하면 `rtk bypass <명령>`을 쓴다. "60~90% 절감"은 미확인이다 |
