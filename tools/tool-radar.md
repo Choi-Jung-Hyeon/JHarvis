@@ -382,3 +382,24 @@ Astryx는 GitHub API와 README, LICENSE, `packages/core/package.json` 원문으�
 | 스크랩 | 판정 | 이유(기준 번호) |
 |---|---|---|
 | [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) 벤치마크 정리(통과율 +36~39%p, 토큰 +26~127%, 시간 +5~20%, React·TS 타입 우회) | 기존 판정 유지(필요할 때만, 11-14) | 11-14, 11-26에 본 도구다. 통과율은 11-14에 적은 구글 자체 측정(37%p)과 같은 범위고, 토큰, 시간 수치는 미확인이다(5). 조회 턴이 비용을 늘린다는 점은 "필요할 때만 `search`" 판정을 뒷받침한다. React·TS에서 새 속성 타입이 없을 수 있으니 안내서 코드를 그대로 붙이지 말고 타입 검사를 돌린다. 크롬, 파이어폭스, 엣지 공동 공개라는 말은 확인하지 못했다(README는 GoogleChrome 조직). 릴리스는 v1.0.2(11-23)까지 나왔고 고정 버전 1.0.0은 그대로 둔다 |
+
+### 2026-11-29
+
+스크랩 14건입니다. 레포 10개(univer, k-skill, hairline, PhoneBox, ai-hedge-fund, LoopForge, t3code, stitch-skills, ag-ui, SkillEvaluator)는 GitHub API(라이선스, 설명, 최근 갱신)로, k-skill, hairline, PhoneBox는 README도 확인했습니다. 나머지는 글 내용만 봤습니다. 아무것도 설치하거나 실행해 보지 않았습니다.
+
+| 스크랩 | 판정 | 이유(기준 번호) |
+|---|---|---|
+| "밤티나는 UI/UX 개선하기" #5(선택지가 많으면 떠난다), #6(같은 2초라도 스켈레톤이 덜 길게 느껴진다) | 확인만(이미 충족) / 아이디어만 | #5는 [DESIGN 템플릿](../templates/DESIGN.md)의 힉 법칙(선택지를 줄인다)과 같다(6). 가져올 생각: 목록, 카드처럼 모양이 정해진 화면의 로딩은 스피너 대신 스켈레톤을 먼저 검토한다. 체감 시간 차이는 미확인이다 |
+| 알림 배지 기본값(99+ 상한, 모서리 고정, 열면 지움, 색에 의미, 꼭 필요할 때만 움직임, "UX Engine 링크") | 아이디어만(웹 화면) | 앱 링크는 미끼다(5). 다섯 가지는 흔한 기본값이고 "색만으로 알리지 않는다", 알약 배지 남발 금지와 부딪히지 않는다. 배지를 만들 때 점검 목록으로만 쓴다 |
+| [ai-hedge-fund](https://github.com/virattt/ai-hedge-fund) (MIT, "댓글 '주식'") | 기각 | LLM 키와 금융 데이터 키가 필요하다(1). 투자 대가 흉내 의견은 근거를 보이고 결정은 사람에게 남기는 [02-product.md](../principles/02-product.md) 원칙과 맞지 않고, 졸업작품 데이터 공급원도 따로 판정했다(6) |
+| 모션 이름 36개, UI 이름 100개("댓글 남기면 페이지", "사전은 프로필 링크") | 아이디어만(웹 화면) | 모음 페이지는 미끼다(5). 11-14 화면 배치 이름과 같은 판정이다. 시안을 요청할 때 "스켈레톤", "토스트", "타이핑 인디케이터"처럼 이름으로 지정한다 |
+| "깃허브 뜨는 AI 도구 5개"(firecrawl, taste-skill, impeccable, last30days-skill, univer) | 기존 판정 유지 / 기각 | Firecrawl 기각(10-11), taste-skill 2종 채택(10-11), Impeccable 기각(10-06), last30days-skill 기각(11-13). [univer](https://github.com/dream-num/univer)(Apache-2.0)는 서비스 안에 표, 문서 편집기를 넣는 SDK인데 그런 프로젝트가 없다(6). 필요해지면 다시 본다. 별 수는 근거로 쓰지 않는다 |
+| [k-skill](https://github.com/NomaDamas/k-skill) (MIT) | 개인 선택(스킬 하나씩) / 레포 공용 기각 | 한국 사이트 조회 스킬 모음이다. `--all`로 다 깔면 스킬 설명이 매 대화에 붙고(3), 일부는 카카오 같은 외부 키가 필요하다(1). 상업 사이트 조회가 각 사이트 약관에 맞는지는 미확인이다(7). 쓰려면 README대로 `--skill <이름>`으로 하나만 받는다 |
+| [hairline](https://github.com/lucasmarkes/hairline) (MIT) | 필요할 때만(웹 화면) | 마우스에 반응하는 선 그림 컴포넌트다. 첫 화면 장식이 필요할 때 `npx shadcn@latest add https://hairline.lucasmarkes.com/r/hairline.json`으로 코드만 받는다. `npx skills add` 생성 스킬은 고정 SHA 복사 규칙과 맞지 않아 쓰지 않는다(6). "7분, 5분"은 미확인이다. 넣으면 reduced-motion을 확인한다 |
+| CNN 강의 EP.16(RGB 채널과 특징 맵) | 해당 없음 | 도구가 아니라 학습 콘텐츠다 |
+| [PhoneBox](https://github.com/ersinkoc/phonebox) (MIT) | 기각 | 로그인 때 시작하는 데스크톱 에이전트가 127.0.0.1:8765에 상주하고, USB 디버깅을 켜며, 폰에서 Claude Code 권한 요청을 승인한다(2, 7). 11-14 리모트 컨트롤 판정과 같다 |
+| "이번 달 급상승 스킬 10개" | 구성 도구를 각각 판정 | agent-browser 기각(10-09), HyperFrames 필요할 때만(10-06), 보안 감사 스킬 필요할 때만(10-26)은 기존 판정 유지. [t3code](https://github.com/pingdotgg/t3code)(MIT)는 폰에서 이어 승인하는 원격 제어라 PhoneBox와 같은 이유로 기각(7). ffmpeg-skill, claude-animated-shorts, line-art-animation은 영상 과제가 없어 기각(6, 11-27 AutoClip과 같음). Claude-BugHunter는 공식 보안 감사와 겹쳐 기각(6). instagram-agent-skill, claude-seo는 레포 링크가 없어 특정하지 못했다(5) |
+| thinking-orbs("댓글 '오브'") | 아이디어만 | 같은 이름의 MIT 레포가 셋이라([Jakubantalik](https://github.com/Jakubantalik/thinking-orbs) 등) 원본을 특정하지 못했다(5). LLM 앱의 대기 표시가 필요하면 그때 원본을 확인한다 |
+| 클로드로 와이파이 진단("댓글 '속도'") | 기각 | 가이드는 미끼다(5). 공유기 관리자 화면을 AI 세션에 열어 주는 일이라 레포 공용으로 권하지 않는다(7) |
+| 윈도우 최적화 프로그램("아무 댓글") | 기각 | 이름과 원본이 없다(5). 시스템 설정을 한 번에 바꾸는 실행 파일이다(7) |
+| "11-16 깃허브 트렌딩 TOP 5" | 구성 도구를 각각 판정 | univer는 위 행. [stitch-skills](https://github.com/google-labs-code/stitch-skills)(Apache-2.0)는 Stitch MCP 서버가 전제라 Google Stitch 불필요 판정(10-27)과 같다(6). [LoopForge](https://github.com/Tencent/LoopForge)는 라이선스가 NOASSERTION이고(4) 셀프 호스팅 다중 에이전트 워크플로다(2, 3). [SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator)(Apache-2.0)는 실제 에이전트로 스킬을 돌려 보는 평가라 토큰이 크고(3), 우리 스킬은 SHA 고정한 몇 개뿐이다(6). [ag-ui](https://github.com/ag-ui-protocol/ag-ui)(MIT)는 아이디어만(LLM 앱): 에이전트 화면을 붙일 일이 생기면 이벤트 형식을 참고한다 |
