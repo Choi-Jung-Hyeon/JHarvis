@@ -455,3 +455,4 @@ Astryx는 GitHub API와 README, LICENSE, `packages/core/package.json` 원문으�
 | [Strata](https://github.com/Niko1221/Strata) (MIT) | 기각 | 큰 모델 파일을 받아 로컬에서 돌리는 엔진이다(2). 11.49GB 팩도 12GiB 그래픽카드가 필요하다. 로컬 모델은 폐쇄망 과제에서 Ollama로만 쓴다(10-27, 6) |
 | AI 암호 취약점 공동 성명, Chrome P-256 신뢰 중단 | 확인만(보안 소식) | 위 "보안 소식" 표 |
 | ".env를 AI가 다 본다"(설정 두 줄, 인피시컬 에이전트 볼트) | 확인만(이미 충족) / 볼트 기각 | 복사용 [settings.json](../claude/settings.json)에 `Read(./.env)` deny가 있고, `guard.py protect`가 모든 폴더의 `.env*` 읽기, 수정을 막는다(`.env.example`만 허용). 글 말대로 이것도 `cat .env` 같은 Bash 명령은 못 막는다. 키가 이미 AI에 보였다면 재발급하고 옛 키를 지운다. 인피시컬 에이전트 볼트는 가짜 키를 진짜로 바꿔 주는 중간 서버라 월 5천 요청 뒤 유료이고(1) 키 전체를 맡긴다(2, 7). 별 수와 요금은 미확인이다 |
+| .env 글(위 행에 덧붙임, 같은 날) | **훅 보강** | `guard.py protect`를 Bash에도 걸어 명령 안의 `.env` 파일 이름(`cat .env`, `source .env`, `< .env`, `bash -c "..."`)을 막는다. `.env.example`과 git, gh 명령은 허용한다. 변수로 이름을 돌려 쓰는 명령은 못 잡는다 |
