@@ -34,7 +34,7 @@
 
 | 위험 | 장치 |
 |---|---|
-| 비밀키 파일 수정 | `.claude/hooks/guard.py protect`(종료 코드 2로 차단, `.env.example`은 허용) |
+| 비밀키 파일 읽기, 수정 | `.claude/hooks/guard.py protect`(종료 코드 2로 차단, `.env.example`은 허용). Bash 명령에 `.env` 이름이 있어도 막는다(git, gh 명령은 제외) |
 | 깨진 코드 커밋 | `guard.py commit`(바뀐 영역의 빠른 검사만: 단위 테스트, ruff) |
 | 계약 파일 단독 수정 | `.claude/settings.json`의 `permissions.ask`(예: `Edit(/schema/**)`) |
 | CI 실패 상태로 머지 | GitHub Rulesets 필수 체크 + `gh pr checks <번호> --watch --fail-fast && gh pr merge <번호> --squash --delete-branch` |
