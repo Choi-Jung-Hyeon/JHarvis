@@ -65,6 +65,7 @@
 | 다중 호출 투표 하네스(자작) | LLM 앱 | LLM 판정 흔들림 관측용. 호출 수가 3배라 표본에만, 공식 지표에 섞지 않음 | 08-06, PB |
 | `skill-creator`(Anthropic 공식 스킬, Apache-2.0) | 공통 | 같은 설명을 세 번째 반복하게 된 작업을 스킬로 만들 때. Claude Code 세션에 이미 들어 있어 설치하지 않는다 | 11-13 |
 | [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) (Apache-2.0) | 웹 화면 | 브라우저 호환이 걱정되는 기능을 쓸 때 `npx -y modern-web-guidance@1.0.0 search "<할 일>"`로 안내서만 찾아 읽는다. `install`은 자동 갱신이라 SHA 고정 규칙과 맞지 않아 쓰지 않는다 | 11-14 |
+| Claude Code 내장 `/doctor prompt-audit` | 공통 | 규칙 파일(CLAUDE.md, AGENTS.md, 스킬)을 크게 고쳤거나 모델 세대가 바뀌었을 때 한 번. 한 곳만 보려면 `/doctor prompt-audit <경로>`. 보고서만 받고, 고칠 것은 골라서 PR로 | 12-29 |
 
 ## 아이디어만 (설치하지 않음)
 
@@ -469,3 +470,11 @@ Astryx는 GitHub API와 README, LICENSE, `packages/core/package.json` 원문으�
 | Claude Code Code Mode(공식, 실험 기능, v2.1.323부터) | 개인 선택(실험) | 도구를 하나씩 부르는 대신 Claude가 JS 한 조각으로 여러 도구를 부르고 필요한 결과만 받는다. 토큰을 줄이는 방향이라 규칙 3과 맞는다. 사용자 설정이나 셸에서 `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`로만 켜지고 프로젝트 설정으로는 못 켠다. 터미널 대화형에서만 된다(데스크톱, VS Code 패널 불가). 그래서 레포 공용 설정에는 넣지 않는다. "51만 → 11만 토큰"은 공식 문서에 없어 미확인이다. 쓰려면 긴 작업 하나를 켜고 끈 채 `/cost`로 비교한다 |
 | ChatGPT Dots(OpenAI 개인 에이전트) | 기각 | Plus 유료 구독이 필요하다(1). 소식 확인 같은 일은 지금 쓰는 도구와 겹친다(6) |
 | [Magnitude](https://github.com/magnitudedev/magnitude) (Apache-2.0, 06-12 생성, 12-09 갱신) | 기각 | 큰 모델을 GPU, RAM, SSD에 나눠 로컬에서 돌리는 엔진이다. 모델 파일을 받아 관리해야 하고(2) Claude Code 등에 연결하는 로컬 서버다. 로컬 모델은 폐쇄망 과제에서 Ollama로만 쓴다(12-08 Strata와 같은 이유, 6). 폐쇄망 과제에서 Ollama로 큰 모델이 안 돌면 다시 본다 |
+
+### 2026-12-29
+
+스크랩 1건입니다. Claude Code 공식 문서(commands, skills, memory)와 변경 기록을 확인했습니다. 글은 첫 장과 본문만 봤습니다. 명령은 아직 돌려 보지 않았습니다.
+
+| 스크랩 | 판정 | 이유(기준 번호) |
+|---|---|---|
+| "클로드코드 쓰는데 이거 한번도 실행 안 했다?"(`/doctor prompt-audit`) | 필요할 때만(공통) | v2.1.283부터 있는 공식 내장 기능이라 설치할 것이 없다. CLAUDE.md, AGENTS.md와 `.claude/`, `~/.claude/`의 규칙, 스킬, 명령, 하위 에이전트에서 옛 모델용 지시, 없는 파일이나 명령, 서로 부딪히는 지시를 찾는다. 수정안만 보여 주고 적용하라고 하기 전에는 파일을 바꾸지 않는다(7). 부를 때만 돌아 매 대화에 붙지 않는다(3). 한 번에 드는 토큰은 미확인이다. "안 돌리면 모델 성능 50%도 못 쓴다"는 확인한 공식 문서에 근거가 없다. 인자 없는 `/doctor`는 설치, 확장, 권한 점검이라 다른 기능이다. `claude/skills/` 원본은 SHA 고정이라 수정안이 나와도 고치지 않고, 규칙 문장은 PR 본문에 목록으로 올린 뒤 바꾼다 |
